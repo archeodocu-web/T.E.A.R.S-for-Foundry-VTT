@@ -1,8 +1,8 @@
 {
   "id": "tears",
-  "title": "T.E.A.R.S. – Version 0.1.12",
-  "description": "T.E.A.R.S. Foundry VTT: displays and stores positive initiative values and sorts combatants by ascending T.E.A.R.S. INI. Includes a one-time migration from legacy negative initiative values.",
-  "version": "0.1.12",
+  "title": "T.E.A.R.S. – Version 0.1.18",
+  "description": "T.E.A.R.S. Foundry VTT with NPC melee attack balancing, fast header attack buttons, automatic attack damage, and a clean infected-cat portrait.",
+  "version": "0.1.18",
   "authors": [
     {
       "name": "T.E.A.R.S. System Conversion"
