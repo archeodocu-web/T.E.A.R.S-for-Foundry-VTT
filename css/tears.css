@@ -7989,3 +7989,141 @@ item-list-controls search .filter-control:hover:not(.disabled),
 @media (max-width: 700px) {
   .tears-builder-variable-grid--talents { grid-template-columns: 1fr; }
 }
+
+/* ------------------------------------------------------------------------- */
+/* T.E.A.R.S. local portrait galleries                                       */
+/* ------------------------------------------------------------------------- */
+.tears.sheet.actor.character .tears-sheet-portrait {
+  position: relative;
+  overflow: hidden;
+}
+.tears.sheet.actor.character .tears-sheet-portrait .tears-gallery-button {
+  position: absolute;
+  left: 4px;
+  right: 4px;
+  bottom: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-height: 25px;
+  padding: 3px 6px;
+  border: 1px solid rgba(255,255,255,.32);
+  border-radius: 5px;
+  background: rgba(25, 22, 20, .84);
+  color: #f3eadc;
+  font-size: 11px;
+  line-height: 1.1;
+  z-index: 4;
+}
+.tears.sheet.actor.character .tears-sheet-portrait .tears-gallery-button:hover {
+  background: rgba(92, 40, 35, .95);
+  border-color: rgba(255,255,255,.65);
+}
+.tears-image-gallery-form .hint { margin: 0 0 10px; }
+.tears-image-gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(118px, 1fr));
+  gap: 10px;
+  max-height: 560px;
+  overflow: auto;
+  padding: 4px;
+}
+.tears-gallery-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 7px;
+  border: 1px solid var(--color-border-light-2, #777);
+  border-radius: 7px;
+  background: var(--color-cool-5, rgba(0,0,0,.08));
+  cursor: pointer;
+  min-width: 0;
+}
+.tears-gallery-card:has(input:checked),
+.tears-gallery-card.selected {
+  outline: 2px solid var(--color-warm-2, #9f624a);
+  background: rgba(130, 75, 55, .16);
+}
+.tears-gallery-card input { margin: 0; align-self: flex-start; }
+.tears-gallery-card img {
+  display: block;
+  width: 100%;
+  height: 148px;
+  object-fit: contain;
+  border-radius: 4px;
+  background: rgba(0,0,0,.08);
+}
+.tears-gallery-card span {
+  display: block;
+  text-align: center;
+  font-size: 11px;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+
+/* v0.1.18: NPC attack rolls are placed in the sheet header for fast access. */
+.tears.sheet.actor.character .tears-header-resources-npc {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(74px, 1fr)) !important;
+  align-items: center !important;
+  gap: 8px !important;
+}
+.tears.sheet.actor.character .tears-header-resources-npc .tears-npc-header-attacks {
+  grid-column: 1 / -1 !important;
+  display: flex !important;
+  justify-content: center !important;
+  align-items: center !important;
+  gap: 12px !important;
+  padding: 2px 0 !important;
+}
+.tears.sheet.actor.character .tears-header-resources-npc .tears-npc-attack-orb {
+  width: 76px !important;
+  height: 76px !important;
+  min-width: 76px !important;
+  min-height: 76px !important;
+  padding: 7px 4px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 4px !important;
+  border: 2px solid #b9a477 !important;
+  border-radius: 50% !important;
+  background: #e8f0e5 !important;
+  color: #172a20 !important;
+  box-shadow: 0 2px 5px rgba(0,0,0,.2) !important;
+  cursor: pointer !important;
+  line-height: 1.05 !important;
+  text-align: center !important;
+}
+.tears.sheet.actor.character .tears-header-resources-npc .tears-npc-attack-orb:hover {
+  background: #d3e2d0 !important;
+  border-color: #8d7442 !important;
+  transform: translateY(-1px);
+}
+.tears.sheet.actor.character .tears-header-resources-npc .tears-npc-attack-orb-label {
+  display: block !important;
+  max-width: 68px !important;
+  color: #31483a !important;
+  font: 800 .66rem/1.05 "Roboto Condensed", sans-serif !important;
+  text-transform: uppercase !important;
+  letter-spacing: .02em !important;
+}
+.tears.sheet.actor.character .tears-header-resources-npc .tears-npc-attack-orb strong {
+  display: block !important;
+  color: #15291e !important;
+  font: 800 .95rem/1 Georgia, serif !important;
+  font-variant-numeric: tabular-nums !important;
+}
+.tears.sheet.actor.character .tears-header-resources-npc .tears-initiative-button {
+  grid-column: 1 / -1 !important;
+  width: 100% !important;
+}
+@media (max-width: 760px) {
+  .tears.sheet.actor.character .tears-header-resources-npc .tears-npc-attack-orb {
+    width: 68px !important; height: 68px !important; min-width: 68px !important; min-height: 68px !important;
+  }
+}

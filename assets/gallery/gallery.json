@@ -1,0 +1,190 @@
+{
+  "schlurfer": [
+    {
+      "label": "Schlurfer – zerfallen",
+      "path": "assets/gallery/monsters/schlurfer/schlurfer_01.webp"
+    },
+    {
+      "label": "Schlurfer – verwest",
+      "path": "assets/gallery/monsters/schlurfer/schlurfer_02.webp"
+    },
+    {
+      "label": "Schlurfer – hager",
+      "path": "assets/gallery/monsters/schlurfer/schlurfer_03.webp"
+    },
+    {
+      "label": "Schlurfer – zerlumpt",
+      "path": "assets/gallery/monsters/schlurfer/schlurfer_04.webp"
+    },
+    {
+      "label": "Schlurfer – im zerrissenen Anzug",
+      "path": "assets/gallery/monsters/schlurfer/schlurfer_05.webp"
+    },
+    {
+      "label": "Schlurfer – verwundeter Infizierter",
+      "path": "assets/gallery/monsters/schlurfer/schlurfer_06.webp"
+    },
+    {
+      "label": "Schlurfer – mit Kapuze",
+      "path": "assets/gallery/monsters/schlurfer/schlurfer_07.webp"
+    },
+    {
+      "label": "Schlurfer – zerschlissene Kleidung",
+      "path": "assets/gallery/monsters/schlurfer/schlurfer_08.webp"
+    },
+    {
+      "label": "Schlurfer – ausgezehrt",
+      "path": "assets/gallery/monsters/schlurfer/schlurfer_09.webp"
+    },
+    {
+      "label": "Schlurfer – schwer verwundet",
+      "path": "assets/gallery/monsters/schlurfer/schlurfer_10.webp"
+    }
+  ],
+  "laeufer": [
+    {
+      "label": "Läufer – geduckt",
+      "path": "assets/gallery/monsters/laeufer/laeufer_01.webp"
+    },
+    {
+      "label": "Läufer – verwundet",
+      "path": "assets/gallery/monsters/laeufer/laeufer_02.webp"
+    },
+    {
+      "label": "Läufer – zäh",
+      "path": "assets/gallery/monsters/laeufer/laeufer_03.webp"
+    }
+  ],
+  "fettbrocken": [
+    {
+      "label": "Fettbrocken – massig",
+      "path": "assets/gallery/monsters/fettbrocken/fettbrocken_01.webp"
+    },
+    {
+      "label": "Fettbrocken – verwachsen",
+      "path": "assets/gallery/monsters/monstrositaet/monstrositaet_01.webp"
+    },
+    {
+      "label": "Fettbrocken – Bossvariante",
+      "path": "assets/gallery/monsters/boss/boss_01.webp"
+    }
+  ],
+  "spucker": [
+    {
+      "label": "Spucker – Trauernder",
+      "path": "assets/gallery/monsters/spucker/spucker_01.webp"
+    },
+    {
+      "label": "Spucker – Säurespeier",
+      "path": "assets/gallery/monsters/spucker/spucker_02.webp"
+    },
+    {
+      "label": "Spucker – ätzende Variante",
+      "path": "assets/gallery/monsters/spucker/spucker_03.webp"
+    }
+  ],
+  "monstrositaet": [
+    {
+      "label": "Monstrosität – verwachsen",
+      "path": "assets/gallery/monsters/monstrositaet/monstrositaet_01.webp"
+    },
+    {
+      "label": "Monstrosität – deformiert",
+      "path": "assets/gallery/monsters/monstrositaet/monstrositaet_02.webp"
+    }
+  ],
+  "boss": [
+    {
+      "label": "Boss-Monstrum – massig",
+      "path": "assets/gallery/monsters/boss/boss_01.webp"
+    },
+    {
+      "label": "Boss-Monstrum – verwachsen",
+      "path": "assets/gallery/monsters/monstrositaet/monstrositaet_02.webp"
+    },
+    {
+      "label": "Boss-Monstrum – brutale Variante",
+      "path": "assets/gallery/monsters/fettbrocken/fettbrocken_01.webp"
+    }
+  ],
+  "tiere": [
+    {
+      "label": "Toter Hund – verwest",
+      "path": "assets/gallery/monsters/tiere/toter_hund_01.webp"
+    },
+    {
+      "label": "Toter Hund – zweite Variante",
+      "path": "assets/gallery/monsters/tiere/toter_hund_02.webp"
+    },
+    {
+      "label": "Infizierter Hund",
+      "path": "assets/gallery/monsters/tiere/hund_infiziert_02.webp"
+    },
+    {
+      "label": "Infizierte Katze",
+      "path": "assets/gallery/monsters/tiere/katze_infiziert.webp"
+    },
+    {
+      "label": "Infizierte Krähe",
+      "path": "assets/gallery/monsters/tiere/kraehe_infiziert_02.webp"
+    },
+    {
+      "label": "Infizierter Hirsch",
+      "path": "assets/gallery/monsters/tiere/hirsch_infiziert_02.webp"
+    }
+  ],
+  "survivors": [
+    {
+      "label": "Überlebender – Späher",
+      "path": "assets/gallery/survivors/survivor_scout.webp"
+    },
+    {
+      "label": "Überlebende – Läuferin",
+      "path": "assets/gallery/survivors/survivor_runner.webp"
+    },
+    {
+      "label": "Überlebender – Techniker",
+      "path": "assets/gallery/survivors/survivor_techniker.webp"
+    },
+    {
+      "label": "Überlebender – Haudrauf",
+      "path": "assets/gallery/survivors/survivor_haudrauf.webp"
+    },
+    {
+      "label": "Überlebende – Punk",
+      "path": "assets/gallery/survivors/survivor_punk.webp"
+    },
+    {
+      "label": "Überlebender – Jäger",
+      "path": "assets/gallery/survivors/survivor_jaeger.webp"
+    },
+    {
+      "label": "Überlebende – Sanitäterin",
+      "path": "assets/gallery/survivors/survivor_sanitaeter.webp"
+    },
+    {
+      "label": "Überlebender – mit Bart",
+      "path": "assets/gallery/survivors/survivor_bearded.webp"
+    },
+    {
+      "label": "Überlebende – mit Schutzbrille",
+      "path": "assets/gallery/survivors/survivor_goggles.webp"
+    },
+    {
+      "label": "Überlebender – Plünderer",
+      "path": "assets/gallery/survivors/survivor_scavenger.webp"
+    },
+    {
+      "label": "Überlebende – mit Nagelkeule",
+      "path": "assets/gallery/survivors/survivor_bat.webp"
+    },
+    {
+      "label": "Überlebender – mit Brecheisen",
+      "path": "assets/gallery/survivors/survivor_crowbar.webp"
+    },
+    {
+      "label": "Überlebender – mit Schrotflinte",
+      "path": "assets/gallery/survivors/survivor_shotgun.webp"
+    }
+  ]
+}
