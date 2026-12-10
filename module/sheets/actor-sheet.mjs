@@ -3,6 +3,7 @@ import { HowToBeAHeroDragDropHandler } from '../helpers/drag-drop-handler.mjs';
 import { initializeCustomElements } from '../components/_module.mjs';
 import { ITEM_ICON_CATALOG, resolveItemIconPath } from '../helpers/item-icons.mjs';
 import { TEARS_WEAPON_TALENTS, inferTearsWeaponTalentName, normalizeTearsWeaponTalentName } from '../helpers/config.mjs';
+import { openTearsImageGallery, getTearsGalleryCategory } from '../apps/image-gallery.mjs';
 
 const { HandlebarsApplicationMixin } = foundry.applications.api;
 
@@ -245,6 +246,7 @@ export class HowToBeAHeroActorSheet extends HandlebarsApplicationMixin(foundry.a
       effectAction: this.prototype._onEffectAction,
       removeFavorite: this.prototype._onRemoveFavorite,
       showPortrait: this.prototype._onShowPortrait,
+      chooseGalleryImage: this.prototype._onChooseGalleryImage,
       toggleCondition: this.prototype._onToggleCondition,
       adjustQuantity: this.prototype._onAdjustQuantity,
       useFavorite: this.prototype._onUseFavorite,
@@ -252,6 +254,8 @@ export class HowToBeAHeroActorSheet extends HandlebarsApplicationMixin(foundry.a
       removeWeapon: this.prototype._onRemoveHeaderItem,
       removeParry: this.prototype._onRemoveHeaderItem,
       rollInitiative: this.prototype._onRollInitiative,
+      npcMeleeAttack: this.prototype._onNPCMeleeAttack,
+      npcRangedAttack: this.prototype._onNPCRangedAttack,
       rollHeaderAbility: this.prototype._onRollHeaderAbility,
       rollHeaderWeapon: this.prototype._onRollHeaderWeapon,
       rollHeaderParry: this.prototype._onRollHeaderParry,
@@ -1259,6 +1263,35 @@ export class HowToBeAHeroActorSheet extends HandlebarsApplicationMixin(foundry.a
   /**
    * Handle initiative rolls
    */
+  async _rollNPCAttack(mode) {
+    if (this.document.type !== "npc") return;
+    const combat = this.document.system.attributes.combat ?? {};
+    const target = Math.max(0, Number(mode === "ranged" ? combat.attackRanged : combat.attackMelee) || 0);
+    const damage = mode === "ranged" ? this.document.system.npc?.rangedDamage : this.document.system.npc?.meleeDamage;
+    const roll = await (new Roll("1d20")).evaluate();
+    const total = roll.total;
+    const success = total <= target;
+    let damageRoll = null;
+    if (success && damage) {
+      const formula = String(damage).replace(/[wW]/g, "d").replace(/\s+/g, "");
+      try { damageRoll = await (new Roll(formula)).evaluate(); } catch (error) { console.warn("T.E.A.R.S. | Ungültige NPC-Schadensformel", formula, error); }
+    }
+    const attackName = mode === "ranged" ? "Fernkampf" : "Nahkampf";
+    const outcome = success ? "PROBE GELUNGEN – TREFFER" : "PROBE MISSGLÜCKT – FEHLSCHLAG";
+    await roll.toMessage({
+      speaker: ChatMessage.getSpeaker({actor:this.document}),
+      flavor: `<strong>${this.document.name} · ${attackName}</strong><br>W20 ${total} gegen AT ${target}<br><strong>${outcome}</strong>${damageRoll ? `<br>Schaden automatisch ausgewürfelt: <strong>${damageRoll.total}</strong>` : success && damage ? `<br>Schadensformel: ${damage}` : ""}`
+    });
+    if (damageRoll) await damageRoll.toMessage({
+      speaker: ChatMessage.getSpeaker({actor:this.document}),
+      flavor: `<strong>${this.document.name} · ${attackName}: automatischer Schaden</strong>`
+    });
+    return {roll, success, target, damage, damageRoll};
+  }
+
+  _onNPCMeleeAttack() { return this._rollNPCAttack("melee"); }
+  _onNPCRangedAttack() { return this._rollNPCAttack("ranged"); }
+
   async _onRollInitiative(event, target) {
     if (!this.document.isOwner && !game.user.isGM) return;
     return this.document.rollInitiative({createCombatants: true});
@@ -1641,6 +1674,30 @@ export class HowToBeAHeroActorSheet extends HandlebarsApplicationMixin(foundry.a
   /**
    * Handle portrait display or editing
    */
+  _onChooseGalleryImage() {
+    if (!this.isEditable || this._mode !== this.constructor.MODES.EDIT) {
+      ui.notifications?.warn("Aktiviere zuerst den Bearbeitungsmodus, um das Porträt zu ändern.");
+      return;
+    }
+    const category = getTearsGalleryCategory(this.document);
+    openTearsImageGallery({
+      category,
+      current: this.document.img,
+      onSelect: async path => {
+        try {
+          const update = { img: path, "flags.tears.galleryCategory": category };
+          if (this.document.isToken) update["texture.src"] = path;
+          else update["prototypeToken.texture.src"] = path;
+          await this.document.update(update);
+          ui.notifications?.info("Porträt aus der T.E.A.R.S.-Galerie übernommen.");
+        } catch (error) {
+          console.error("T.E.A.R.S. | Could not update actor portrait from gallery:", error);
+          ui.notifications?.error("Das Porträt konnte nicht übernommen werden.");
+        }
+      }
+    });
+  }
+
   _onShowPortrait(event, target) {
     const showTokenPortrait = this.document.getFlag("tears", "showTokenPortrait") === true;
     const token = this.document.isToken ? this.document.token : this.document.prototypeToken;
@@ -1813,10 +1870,6 @@ export class HowToBeAHeroActorSheet extends HandlebarsApplicationMixin(foundry.a
   /**
    * Roll initiative for this actor
    */
-  async _onRollInitiative(event, target) {
-    return this.document.rollInitiative({ createCombatants: true });
-  }
-
   /**
    * Toggle hit points edit mode
    */

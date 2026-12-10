@@ -10,6 +10,9 @@ export class TearsCombat extends Combat {
       const bValue = b.initiative == null || b.initiative === '' ? Number.POSITIVE_INFINITY : Number(b.initiative);
       const difference = aValue - bValue;
       if (difference !== 0) return difference;
+      const aKK = Number(a.actor?.system?.attributes?.kk) || 0;
+      const bKK = Number(b.actor?.system?.attributes?.kk) || 0;
+      if (aKK !== bKK) return bKK - aKK; // Higher Körperkraft acts first on equal INI.
       return String(a.name ?? '').localeCompare(String(b.name ?? ''), 'de');
     });
   }

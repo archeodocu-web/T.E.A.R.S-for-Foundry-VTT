@@ -68,7 +68,7 @@ HOW_TO_BE_A_HERO.professionAttributeProfiles = {
   customer: { ch: 13, ge: 11 },
   creative: { mb: 13, in: 11 },
   thinking: { in: 13, mb: 11 },
-  military: { au: 12, ge: 10 },
+  military: { au: 12, ge: 12 },
   medical: { ge: 13, in: 11 },
   unemployed: { au: 11, ch: 11, in: 9, ge: 9 }
 };

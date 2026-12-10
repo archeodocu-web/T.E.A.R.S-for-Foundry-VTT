@@ -88,15 +88,27 @@ export class HowToBeAHeroActor extends Actor {
     const kk = Number(attributes.kk) || 0;
     const au = Number(attributes.au) || 0;
     const ge = Number(attributes.ge) || 0;
+    if (this.type === "npc") {
+      const npcCombat = attributes.combat ?? {};
+      this.combatData = {
+        atn: Number(npcCombat.attackMelee) || 0,
+        pa: Number(npcCombat.parry) || 0,
+        atd: Number(npcCombat.attackRanged) || 0,
+        baseInitiative: Number(npcCombat.initiative) || 0,
+        weaponInitiativeModifier: 0,
+        initiative: Number(npcCombat.initiative) || 0
+      };
+      return;
+    }
     this.combatData = {
       // The combat chapter explicitly says these calculated values are
       // rounded logically (nearest whole number).
       atn: Math.round((kk + kk + ge) / 3),
       pa: Math.round((kk + au + ge) / 3),
       atd: Math.round((ge + ge + au) / 3),
-      baseInitiative: (kk + 5) - (ge / 2),
+      baseInitiative: Math.round((kk + 5) - (ge / 2)),
       weaponInitiativeModifier: 0,
-      initiative: (kk + 5) - (ge / 2)
+      initiative: Math.round((kk + 5) - (ge / 2))
     };
   }
 
@@ -104,6 +116,8 @@ export class HowToBeAHeroActor extends Actor {
   _prepareTearsResources() {
     const attributes = this.system?.attributes;
     if (!attributes) return;
+    // NPC life energy is an editable stat block, not derived from PC attributes.
+    if (this.type === "npc") return;
 
     const kk = Number(attributes.kk) || 0;
     const au = Number(attributes.au) || 0;
@@ -344,7 +358,7 @@ export class HowToBeAHeroActor extends Actor {
    * talent's three attributes. The Talentwert is one shared pool of points
    * available to offset the sum of all exceeded attributes.
    */
-  async rollTalent(talent, { modifier = 0 } = {}) {
+  async rollTalent(talent, { modifier = 0, blind = false } = {}) {
     if (!talent || talent.type !== "ability") return null;
     if (!this.isOwner && !game.user.isGM) return null;
 
@@ -389,7 +403,8 @@ export class HowToBeAHeroActor extends Actor {
     const professionBase = Number(talent.system.professionBonus) || 0;
     const professionVariableBonus = Number(talent.system.professionVariableBonus) || 0;
     const talentPoints = Math.max(allocatedTalentPoints, professionBase) + professionVariableBonus + hobbyBonus;
-    const effectivePoints = Math.max(0, talentPoints);
+    const oneTimeModifier = Number.isFinite(Number(modifier)) ? Number(modifier) : 0;
+    const effectivePoints = Math.max(0, talentPoints + oneTimeModifier);
     const success = totalDeficit <= effectivePoints;
     const escapedActor = Handlebars.escapeExpression(this.name);
     const escapedTalent = Handlebars.escapeExpression(talent.name);
@@ -410,6 +425,9 @@ export class HowToBeAHeroActor extends Actor {
     const penaltyText = penalties.total
       ? `<p class="tears-roll-penalty">${game.i18n.localize("TEARS.ResourcePenalties")}: −${penalties.total} (${game.i18n.localize("TEARS.LifeEnergy")}: −${penalties.lifePenalty}; ${game.i18n.localize("TEARS.MentalHealth")}: −${penalties.mentalPenalty})</p>`
       : "";
+    const modifierText = oneTimeModifier
+      ? `<p class="tears-roll-penalty">Einmaliger Probenmodifikator: ${oneTimeModifier > 0 ? "+" : ""}${oneTimeModifier} Talentpunkte (nur für diese Probe)</p>`
+      : "";
     const content = `
       <section class="tears-roll-card">
         <header class="tears-roll-card__header"><span>${escapedActor}</span><strong>${escapedTalent}</strong><small>${groupLabel}</small></header>
@@ -419,17 +437,22 @@ export class HowToBeAHeroActor extends Actor {
           <div><small>${game.i18n.localize("TEARS.EffectiveTalentPoints")}</small><strong>${effectivePoints}</strong></div>
           <div><small>${game.i18n.localize("TEARS.PointsLeft")}</small><strong>${effectivePoints - totalDeficit}</strong></div>
         </div>
-        ${penaltyText}
+        ${penaltyText}${modifierText}
         <div class="tears-roll-outcome ${success ? "is-success" : "is-failure"}">${success ? game.i18n.localize("TEARS.ProbeSuccess") : game.i18n.localize("TEARS.ProbeFailure")}</div>
         <p class="tears-roll-footnote">${game.i18n.localize("TEARS.TalentPointsNotSpent")}</p>
       </section>`;
 
-    const message = await ChatMessage.create({
+    const messageData = {
       speaker: ChatMessage.getSpeaker({ actor: this }),
       flavor: `${game.i18n.localize("TEARS.TalentProbe")}: ${talent.name}`,
       content,
       rolls: rolls.map(entry => entry.roll)
-    });
+    };
+    if (blind && game.user.isGM) {
+      messageData.whisper = ChatMessage.getWhisperRecipients("GM").map(user => user.id);
+      messageData.blind = true;
+    }
+    const message = await ChatMessage.create(messageData);
     const result = { success, totalDeficit, talentPoints, effectivePoints, penalties, rolls, message };
     Hooks.callAll("TearsTalentRolled", this, talent, result);
     return result;

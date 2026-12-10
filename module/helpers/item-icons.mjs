@@ -25,6 +25,16 @@ export const ITEM_ICON_CATALOG = [
   { type: "tool", name: "Orientierung und Navigation", slug: "navigation", path: `${ITEM_ICON_ROOT}compass.svg` },
   { type: "tool", name: "Seile und Überleben", slug: "survival", path: `${ITEM_ICON_ROOT}rope.svg` },
 
+
+  // Weitere allgemeine Oberkategorien (keine Einzelgegenstände)
+  { type: "consumable", name: "Lebensmittelvorrat", slug: "food-supplies", path: `${ITEM_ICON_ROOT}food-supplies.svg` },
+  { type: "consumable", name: "Trinkwasser", slug: "water", path: `${ITEM_ICON_ROOT}water.svg` },
+  { type: "consumable", name: "Treibstoff", slug: "fuel", path: `${ITEM_ICON_ROOT}fuel.svg` },
+  { type: "tool", name: "Licht und Beleuchtung", slug: "lighting", path: `${ITEM_ICON_ROOT}lighting.svg` },
+  { type: "tool", name: "Kommunikation", slug: "communication", path: `${ITEM_ICON_ROOT}communication.svg` },
+  { type: "tool", name: "Elektronik", slug: "electronics", path: `${ITEM_ICON_ROOT}electronics.svg` },
+  { type: "item", name: "Camping und Schlafausrüstung", slug: "camping", path: `${ITEM_ICON_ROOT}camping.svg` },
+
   // Allgemeine Gegenstände
   { type: "item", name: "Dokumente und Wissen", slug: "documents", path: `${ITEM_ICON_ROOT}book-cover.svg` },
   { type: "item", name: "Behälter und Taschen", slug: "containers", path: `${ITEM_ICON_ROOT}backpack.svg` },

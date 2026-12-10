@@ -5,6 +5,11 @@
       <img src="{{portrait.src}}" alt="{{actor.name}}"
         {{#if (and editable portrait.path)}}data-edit="{{portrait.path}}"{{/if}}
         data-action="showPortrait">
+      {{#if editable}}
+        <button type="button" class="tears-gallery-button" data-action="chooseGalleryImage" title="Bild aus Galerie wählen">
+          <i class="fas fa-images"></i><span>Galerie</span>
+        </button>
+      {{/if}}
     </div>
 
     <div class="tears-sheet-identity">
@@ -24,7 +29,7 @@
       </div>
     </div>
 
-    <div class="tears-header-resources">
+    <div class="tears-header-resources {{#if (eq actor.type "npc")}}tears-header-resources-npc{{/if}}">
       <div class="tears-header-resource tears-header-le">
         <div class="tears-header-resource-title"><strong>LE</strong><span>{{localize "TEARS.Resources.LifeEnergy"}}</span></div>
         {{#if editable}}
@@ -45,11 +50,38 @@
         <span class="tears-header-resource-max">/ {{system.attributes.mentalHealth.max}}</span>
         <div class="tears-resource-track"><span class="tears-mental-track" style="width: {{mentalHealthPercentage}}%"></span></div>
       </div>
+      {{#if (eq actor.type "npc")}}
+        <div class="tears-npc-header-attacks" aria-label="NPC-Angriffe">
+          <button type="button" class="tears-npc-attack-orb" data-action="npcMeleeAttack" title="Nahkampfangriff würfeln">
+            <span class="tears-npc-attack-orb-label">Nahkampf</span>
+            <strong>AT {{system.attributes.combat.attackMelee}}</strong>
+          </button>
+          <button type="button" class="tears-npc-attack-orb" data-action="npcRangedAttack" title="Fernkampfangriff würfeln">
+            <span class="tears-npc-attack-orb-label">Fernkampf</span>
+            <strong>AT {{system.attributes.combat.attackRanged}}</strong>
+          </button>
+        </div>
+      {{/if}}
       <button type="button" class="tears-initiative-button" data-action="rollInitiative">
         <i class="fas fa-dice-d20"></i><span>{{localize "TEARS.Combat.RollInitiative"}}</span>
       </button>
     </div>
   </header>
+
+  {{#if (eq actor.type "npc")}}
+    <section class="tears-npc-panel" style="padding: 0.75rem 1rem; border: 1px solid var(--color-border-light-2); border-radius: 8px; margin: 0.5rem 0;">
+      <h3><i class="fas fa-skull"></i> Monster-Kompendium · Level {{system.npc.level}} · {{system.npc.archetype}}</h3>
+      <div class="form-group"><label>Gefahrenstufe</label><input type="number" min="1" max="5" name="system.npc.level" value="{{system.npc.level}}"></div>
+      <div class="form-group"><label>Gegnerart</label><input type="text" name="system.npc.archetype" value="{{system.npc.archetype}}"></div>
+      <div class="form-group"><label>Lebensenergie</label><input type="number" min="0" name="system.attributes.health.value" value="{{system.attributes.health.value}}"> / <input type="number" min="0" name="system.attributes.health.max" value="{{system.attributes.health.max}}"></div>
+      <div class="form-group"><label>Nahkampf-AT</label><input type="number" name="system.attributes.combat.attackMelee" value="{{system.attributes.combat.attackMelee}}"><label>Fernkampf-AT</label><input type="number" name="system.attributes.combat.attackRanged" value="{{system.attributes.combat.attackRanged}}"><label>PA</label><input type="number" name="system.attributes.combat.parry" value="{{system.attributes.combat.parry}}"><label>INI</label><input type="number" name="system.attributes.combat.initiative" value="{{system.attributes.combat.initiative}}"></div>
+      <div class="form-group"><label>Nahkampfschaden</label><input type="text" name="system.npc.meleeDamage" value="{{system.npc.meleeDamage}}"><label>Fernkampfschaden</label><input type="text" name="system.npc.rangedDamage" value="{{system.npc.rangedDamage}}"></div>
+      <div class="form-group"><label>Spezialfähigkeit</label><input type="text" name="system.npc.specialName" value="{{system.npc.specialName}}"></div>
+      <div class="form-group"><label>Beschreibung / Effekt</label><textarea name="system.npc.specialDescription" rows="2">{{system.npc.specialDescription}}</textarea></div>
+      <div class="form-group"><label>Bewegung</label><input type="text" name="system.npc.movement" value="{{system.npc.movement}}"></div>
+      <div class="form-group"><label>Notizen</label><textarea name="system.npc.notes" rows="2">{{system.npc.notes}}</textarea></div>
+    </section>
+  {{/if}}
 
   <nav class="tabs tears-tabs" data-group="primary" aria-label="{{localize 'TEARS.Tabs.Character'}}">
     {{#each tabs}}
